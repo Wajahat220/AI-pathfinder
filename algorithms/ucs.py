@@ -10,11 +10,13 @@ def ucs(grid, start, target, canvas):
     visit_counter = 0
     
     # Priority Queue stores (cost, (row, col))
-    pq = [(0, start)]
-    visited = {start: 0}
+    pq = [(0.0, start)]
+    # visited stores the best (lowest) cost found to reach each node
+    visited = {start: 0.0}
     parent = {}
 
     while pq:
+        # Pop the node with the lowest cumulative cost
         cost, current = heapq.heappop(pq)
         row, col = current
 
@@ -32,9 +34,19 @@ def ucs(grid, start, target, canvas):
 
         for move in MOVEMENTS:
             new_row, new_col = row + move[0], col + move[1]
-            new_cost = cost + 1 # Each step has a static cost of 1
+            
+            # --- CUSTOM COST LOGIC ---
+            # Check if move is diagonal: Both dr and dc will be non-zero (1 or -1)
+            if abs(move[0]) == 1 and abs(move[1]) == 1:
+                step_cost = 1.4  # Diagonal cost
+            else:
+                step_cost = 1.0  # Straight cost
+            
+            new_cost = cost + step_cost
+            # -------------------------
 
             if is_valid(grid, new_row, new_col):
+                # If we found a path that is cheaper than any previous path to this cell
                 if (new_row, new_col) not in visited or new_cost < visited[(new_row, new_col)]:
                     visited[(new_row, new_col)] = new_cost
                     parent[(new_row, new_col)] = current
@@ -47,6 +59,7 @@ def ucs(grid, start, target, canvas):
 
 def is_valid(grid, row, col):
     rows, cols = len(grid), len(grid[0])
+    # -1 represents a WALL
     return 0 <= row < rows and 0 <= col < cols and grid[row][col] != -1
 
 def reconstruct_path_tk(grid, numbers, parent, start, target, canvas):

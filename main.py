@@ -81,8 +81,8 @@ def execute_search():
     elif selected_algo == "UCS":
         ucs(grid, start_pos, target_pos, canvas)
     elif selected_algo == "DLS":
-        # Using a default limit of 15 for Depth-Limited Search
-        dls(grid, start_pos, target_pos, canvas, limit=15)
+        # Using a default limit of 3 for Depth-Limited Search
+        dls(grid, start_pos, target_pos, canvas, limit=3)
     elif selected_algo == "IDDFS":
         iddfs(grid, start_pos, target_pos, canvas)
     elif selected_algo == "Bidirectional":
